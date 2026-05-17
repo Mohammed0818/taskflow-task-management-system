@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow - Task Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Simple Task Management System</span>
+        <h1>Organize your day with clarity.</h1>
+        <p>
+          Add tasks, mark them completed, and keep everything saved in your browser with LocalStorage.
+        </p>
+      </div>
+
+      <div class="stats-grid" aria-label="Task summary">
+        <article class="stat-card">
+          <span class="stat-label">Total tasks</span>
+          <strong id="totalTasks">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="completedTasks">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="app-card">
+      <section class="input-panel" aria-label="Add a new task">
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <label class="sr-only" for="taskInput">Task name</label>
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Enter a task, for example: Finish homework"
+            maxlength="120"
+          />
+          <button type="submit" class="primary-btn">Add Task</button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <h2>Your Tasks</h2>
+          <span class="task-counter" id="taskCounter">0 tasks</span>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No tasks yet</h3>
+          <p>Add your first task to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
